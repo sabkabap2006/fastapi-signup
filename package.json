@@ -1,0 +1,14 @@
+{
+  "name": "campus-event-security-tests",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test:firestore-rules": "firebase emulators:exec --only firestore --project demo-campus-event \"node --test tests/firestore.rules.test.mjs\"",
+    "test:backend-emulator": "firebase emulators:exec --only firestore --project demo-campus-event \"backend/../.venv/bin/python -m unittest discover -s backend/tests -p 'test_emulator_*.py' -v\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.0",
+    "firebase": "^11.6.0"
+  }
+}

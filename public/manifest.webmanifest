@@ -1,0 +1,9 @@
+{
+  "name": "Campus Event Pass & Check-In",
+  "short_name": "EventPass",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "description": "Campus event registration, signed QR passes, waitlist, and organizer check-in."
+}

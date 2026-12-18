@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only the trusted FastAPI backend (via firebase-admin) may read or write Firestore.
+    // All direct browser/client SDK access is strictly denied.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
