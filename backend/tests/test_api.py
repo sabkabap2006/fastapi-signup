@@ -220,6 +220,11 @@ class FirebaseCampusEventAPITestCase(unittest.TestCase):
         head_health = self.client.head("/api/health")
         self.assertEqual(head_health.status_code, 200)
 
+        root_res = self.client.get("/")
+        self.assertEqual(root_res.status_code, 200)
+        self.assertEqual(root_res.json()["health"], "/api/health")
+        self.assertEqual(root_res.json()["docs"], "/docs")
+
         render_settings = Settings(
             _env_file=None,
             render_external_url="https://campus-event-api.onrender.com/",

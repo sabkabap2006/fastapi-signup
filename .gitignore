@@ -19,5 +19,6 @@ firebase-service-account.json
 *-debug.log
 node_modules/
 frontend/node_modules/
+public/
 .env.prod
 
