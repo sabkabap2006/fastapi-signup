@@ -28,7 +28,6 @@ fastapi-signup/
 │   ├── .env.example
 │   └── requirements.txt
 ├── public/                          # Firebase Hosting static SPA directory
-├── render.yaml                      # Render Web Service blueprint for backend
 ├── firebase.json                    # Firebase Hosting & Firestore config
 ├── firestore.rules                  # Locked client rules (server-only access via firebase-admin)
 └── firestore.indexes.json
@@ -57,7 +56,7 @@ cd backend && ../.venv/bin/python -m unittest discover -s tests -v
    ```zsh
    firebase deploy --only firestore
    ```
-2. Deploy the FastAPI backend to Render using `render.yaml` (**New + → Blueprint**) or manually as a Python Web Service (`Root Directory: backend`, `Build: pip install -r requirements.txt`, `Start: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"`).
+2. Deploy the FastAPI backend to Render manually as a Python Web Service (`Root Directory: backend`, `Build: pip install -r requirements.txt`, `Start: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"`, `Health Check Path: /api/health`).
 3. Set your Firebase config, `FIREBASE_CREDENTIALS_JSON`, `ADMIN_EMAILS`, `ORGANIZER_EMAILS`, and `CORS_ORIGINS` (your frontend origin) in Render's Environment variables.
 4. Build the frontend with your Render backend URL and deploy Firebase Hosting:
    ```zsh
